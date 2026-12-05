@@ -1,22 +1,34 @@
-dic = {
-    "변수": " 데이터를 저장하는 이름이 있는 메모리 공간",
-    "cpu": "컴퓨터 중앙처리 ",
+import streamlit as st
+
+COMPUTER_TERMS = {
+    "변수": "데이터를 저장하는 이름이 있는 메모리 공간",
+    "cpu": "컴퓨터의 중앙처리장치",
     "함수": "특정 작업을 수행하는 코드",
     "ram": "주기억 메모리",
 }
 
 
-while True:
+st.set_page_config(page_title="컴퓨터 용어사전", page_icon="📖", layout="centered")
 
-    word = input("\n 검색 단어입력해")
+st.title("컴퓨터 용어사전")
+st.caption("검색할 컴퓨터 용어를 입력하세요.")
 
-    key = word.upper()
+word = st.text_input("검색어", placeholder="예: 변수, CPU, RAM")
 
-    if key in dic:
-        print(dic[key])
+if word:
+    normalized_word = word.strip().casefold()
+
+    for term, definition in COMPUTER_TERMS.items():
+        if term.casefold() == normalized_word:
+            st.success(term)
+            st.write(definition)
+            break
     else:
-        print("사전없어. ")
+        st.warning(f"'{word.strip()}'에 대한 설명을 찾을 수 없습니다.")
 
-    confirm = input("계속(y/n)")
-    if confirm != "y":
-        break
+st.divider()
+st.subheader("등록된 용어")
+
+for term, definition in COMPUTER_TERMS.items():
+    with st.expander(term):
+        st.write(definition)
